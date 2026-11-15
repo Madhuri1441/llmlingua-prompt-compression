@@ -1,0 +1,5 @@
+-r requirements.txt
+llmlingua>=0.2.2
+torch>=2.1
+transformers>=4.36
+accelerate>=0.25

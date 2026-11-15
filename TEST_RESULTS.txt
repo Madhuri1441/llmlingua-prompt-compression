@@ -1,0 +1,28 @@
+Automated verification for the Gemini-enabled QAPC package
+
+Commands executed:
+  python -m compileall -q app scripts tests
+  python -m pytest -q
+  python scripts/run_benchmark.py --output <path>
+
+Results:
+  41 tests passed.
+  Python compilation passed.
+  Offline sample benchmark completed: 12 question-document samples and 60 condition rows.
+
+Gemini integration tests:
+  - Gemini SDK call is covered with a mocked SDK response.
+  - API-key handling is covered.
+  - Gemini usage metadata is mapped to prompt/completion token counts.
+  - Pipeline routing passes the Gemini key to the Gemini answer backend.
+  - A live Gemini API call was not run because no user API key is part of this package.
+
+Configuration:
+  - The Streamlit answer backend defaults to Google Gemini API.
+  - Default answer model: gemini-3.8-flash.
+  - LongLLMLingua remains a separate selectable compression backend.
+  - Offline extractive answers remain available for a local smoke test.
+
+Sample benchmark interpretation:
+  The included 12-row dataset is for software smoke testing. It is not a
+  statistically meaningful evaluation of answer quality or research outcomes.
